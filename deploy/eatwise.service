@@ -1,0 +1,20 @@
+[Unit]
+Description=EatWise family meal planner
+After=network.target
+[Service]
+User=eatwise
+Group=eatwise
+WorkingDirectory=/srv/eatwise/app
+EnvironmentFile=/srv/eatwise/app/.env
+Environment=PORT=8810
+Environment=APP_ORIGIN=https://eatwise.waywise.tech
+Environment=LIMIT_FILE=/srv/eatwise/data/limits.json
+ExecStart=/usr/bin/node deploy/server.mjs
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/eatwise/data
+[Install]
+WantedBy=multi-user.target
